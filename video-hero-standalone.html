@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMW Video Hero - Horizontal Scroll</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: transparent;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-left, .nav-right {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-center {
+            font-size: 2rem;
+            font-weight: 300;
+            letter-spacing: 0.3em;
+        }
+
+        .nav-link {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 300;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #ccc;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-container {
+            height: 500vh; /* Extended height for scroll */
+            position: relative;
+        }
+
+        .hero-sticky {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .videos-container {
+            display: flex;
+            height: 100%;
+            width: 500vw; /* 5 videos × 100vw each */
+            transition: transform 0.1s ease-out;
+        }
+
+        .video-slide {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .video-frame {
+            width: 90%;
+            height: 85vh;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 2rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .video-frame video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .video-content h1 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            letter-spacing: 0.1em;
+        }
+
+        .video-content h2 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            line-height: 1.2;
+        }
+
+        .video-counter {
+            margin-top: 2rem;
+            font-size: 1rem;
+            opacity: 0.6;
+        }
+
+        /* Pager Dots */
+        .pager {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 1rem;
+            z-index: 1000;
+        }
+
+        .pager-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .pager-dot.active {
+            background: #fff;
+            transform: scale(1.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .nav-left, .nav-right {
+                gap: 1rem;
+            }
+
+            .nav-center {
+                font-size: 1.5rem;
+            }
+
+            .nav-link {
+                font-size: 0.8rem;
+            }
+
+            .video-content h1 {
+                font-size: 1.2rem;
+            }
+
+            .video-content h2 {
+                font-size: 2rem;
+            }
+
+            .video-frame {
+                width: 95%;
+                height: 80vh;
+            }
+        }
+
+        /* Fallback for no JS */
+        .no-js-fallback {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            background: #111;
+        }
+
+        .no-js .no-js-fallback {
+            display: block;
+        }
+
+        .no-js .hero-section {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Fallback for browsers without JS -->
+    <div class="no-js-fallback">
+        <h1>BMW Video Experience</h1>
+        <p>Please enable JavaScript to view the interactive video experience.</p>
+        <p>Or visit our <a href="#" style="color: #fff;">main website</a> for more BMW content.</p>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="#" class="nav-link">All Models</a>
+            <a href="#" class="nav-link">Circular World</a>
+        </div>
+        <div class="nav-center">BMW</div>
+        <div class="nav-right">
+            <a href="#" class="nav-link">Electric Future</a>
+            <a href="#" class="nav-link">Digital Journey</a>
+            <button class="nav-link" style="background: none; border: none; cursor: pointer;">🔍</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-container">
+            <div class="hero-sticky">
+                <div class="videos-container" id="videosContainer">
+                    <!-- Video 1 -->
+                    <div class="video-slide">
+                        <div class="video-frame">
+                            <video muted loop playsinline>
+                                <source src="/videos/VIDEO_1.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </source>
+                            <div class="video-overlay">
+                                <div class="video-content">
+                                    <h1>BMW Vision Neue Klasse X</h1>
+                                    <h2>Welcome to the Neue Klasse Family from BMW</h2>
+                                    <div class="video-counter">1 / 5</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Video 2 -->
+                    <div class="video-slide">
+                        <div class="video-frame">
+                            <video muted loop playsinline>
+                                <source src="/videos/VIDEO_2.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </source>
+                            <div class="video-overlay">
+                                <div class="video-content">
+                                    <h1>BMW Art Car #20</h1>
+                                    <h2>Julie Mehretu - dynamics in form</h2>
+                                    <div class="video-counter">2 / 5</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Video 3 -->
+                    <div class="video-slide">
+                        <div class="video-frame">
+                            <video muted loop playsinline>
+                                <source src="/videos/VIDEO_3.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </source>
+                            <div class="video-overlay">
+                                <div class="video-content">
+                                    <h1>BMW Concept Skytop</h1>
+                                    <h2>The fusion of tradition and modernity</h2>
+                                    <div class="video-counter">3 / 5</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Video 4 -->
+                    <div class="video-slide">
+                        <div class="video-frame">
+                            <video muted loop playsinline>
+                                <source src="/videos/VIDEO_4.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </source>
+                            <div class="video-overlay">
+                                <div class="video-content">
+                                    <h1>Art meets innovation</h1>
+                                    <h2>The BMW i5 Flow NOSTOKANA</h2>
+                                    <div class="video-counter">4 / 5</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Video 5 -->
+                    <div class="video-slide">
+                        <div class="video-frame">
+                            <video muted loop playsinline>
+                                <source src="/videos/VIDEO_5.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </source>
+                            <div class="video-overlay">
+                                <div class="video-content">
+                                    <h1>The future of luxury</h1>
+                                    <h2>Digital art meets mobility</h2>
+                                    <div class="video-counter">5 / 5</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pager Dots -->
+    <div class="pager" id="pager">
+        <div class="pager-dot active" data-video="0"></div>
+        <div class="pager-dot" data-video="1"></div>
+        <div class="pager-dot" data-video="2"></div>
+        <div class="pager-dot" data-video="3"></div>
+        <div class="pager-dot" data-video="4"></div>
+    </div>
+
+    <script>
+        // Configuration - Replace these URLs with your actual video paths
+        const CONFIG = {
+            videos: [
+                '/videos/VIDEO_1.mp4',
+                '/videos/VIDEO_2.mp4', 
+                '/videos/VIDEO_3.mp4',
+                '/videos/VIDEO_4.mp4',
+                '/videos/VIDEO_5.mp4'
+            ],
+            scrollSpeed: 1, // Adjust scroll sensitivity (0.5 = slower, 2 = faster)
+            easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)' // Smooth easing curve
+        };
+
+        class VideoHero {
+            constructor() {
+                this.container = document.getElementById('videosContainer');
+                this.pager = document.getElementById('pager');
+                this.videos = document.querySelectorAll('video');
+                this.dots = document.querySelectorAll('.pager-dot');
+                this.currentVideo = 0;
+                this.totalVideos = CONFIG.videos.length;
+                this.isScrolling = false;
+                
+                this.init();
+            }
+
+            init() {
+                // Remove no-js class
+                document.body.classList.remove('no-js');
+                
+                // Set up scroll listener
+                this.setupScrollListener();
+                
+                // Set up pager clicks
+                this.setupPager();
+                
+                // Initialize first video
+                this.playVideo(0);
+                
+                // Set up video intersection observer
+                this.setupVideoObserver();
+            }
+
+            setupScrollListener() {
+                let ticking = false;
+                
+                const handleScroll = () => {
+                    if (!ticking) {
+                        requestAnimationFrame(() => {
+                            this.updateVideoPosition();
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                };
+
+                window.addEventListener('scroll', handleScroll, { passive: true });
+            }
+
+            updateVideoPosition() {
+                const scrollProgress = Math.min(window.scrollY / (window.innerHeight * 4), 1);
+                const translateX = scrollProgress * (this.totalVideos - 1) * 100;
+                
+                // Apply smooth transform with easing
+                this.container.style.transform = `translateX(-${translateX}%)`;
+                
+                // Calculate current video index
+                const newVideoIndex = Math.round(scrollProgress * (this.totalVideos - 1));
+                
+                if (newVideoIndex !== this.currentVideo) {
+                    this.currentVideo = newVideoIndex;
+                    this.updatePager();
+                    this.playVideo(this.currentVideo);
+                }
+            }
+
+            setupPager() {
+                this.dots.forEach((dot, index) => {
+                    dot.addEventListener('click', () => {
+                        this.jumpToVideo(index);
+                    });
+                });
+            }
+
+            jumpToVideo(index) {
+                const scrollPosition = (index / (this.totalVideos - 1)) * (window.innerHeight * 4);
+                
+                window.scrollTo({
+                    top: scrollPosition,
+                    behavior: 'smooth'
+                });
+            }
+
+            updatePager() {
+                this.dots.forEach((dot, index) => {
+                    dot.classList.toggle('active', index === this.currentVideo);
+                });
+            }
+
+            setupVideoObserver() {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        const video = entry.target;
+                        if (entry.isIntersecting && entry.intersectionRatio > 0.5) {
+                            video.play();
+                        } else {
+                            video.pause();
+                        }
+                    });
+                }, {
+                    threshold: 0.5,
+                    rootMargin: '0px'
+                });
+
+                this.videos.forEach(video => {
+                    observer.observe(video);
+                });
+            }
+
+            playVideo(index) {
+                // Pause all videos
+                this.videos.forEach(video => {
+                    video.pause();
+                });
+                
+                // Play current video
+                if (this.videos[index]) {
+                    this.videos[index].play().catch(e => {
+                        console.log('Autoplay prevented:', e);
+                    });
+                }
+            }
+        }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new VideoHero();
+        });
+
+        // Fallback for browsers without JS
+        document.body.classList.add('no-js');
+    </script>
+
+    <!-- Instructions -->
+    <!-- 
+    INSTRUCTIONS:
+    1. Replace the 5 video URLs in the CONFIG.videos array with your actual video file paths
+    2. Adjust CONFIG.scrollSpeed (0.5 = slower scroll, 2 = faster scroll)
+    3. Modify CONFIG.easing for different animation curves
+    4. Update video titles and descriptions in the HTML
+    5. Ensure videos are in MP4 format and optimized for web
+    -->
+</body>
+</html>
